@@ -1,0 +1,955 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #f7f3e9;
+    min-height: 100vh;
+
+    background:
+        linear-gradient(rgba(3, 24, 18, 0.78), rgba(3, 18, 15, 0.9)),
+        url("zdjecia/tlo.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* HEADER */
+
+header {
+    position: relative;
+    text-align: center;
+    padding: 65px 20px 30px;
+    overflow: hidden;
+
+    background: rgba(5, 28, 21, 0.78);
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(232, 199, 122, 0.25);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    color: #e8c77a;
+    font-size: 40px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+
+    text-shadow: 0 0 25px rgba(232, 199, 122, 0.3);
+}
+
+/* MENU */
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    color: #f7f3e9;
+    text-decoration: none;
+    padding: 12px 22px;
+
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+
+    transition: all 0.6s ease;
+}
+
+nav a:hover {
+    color: #f3d58b;
+    background: rgba(155, 37, 54, 0.5);
+    border-color: rgba(232, 199, 122, 0.5);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* GLOWNA ZAWARTOSC */
+
+main {
+    width: 88%;
+    max-width: 1250px;
+    margin: 55px auto;
+    position: relative;
+    z-index: 1;
+}
+
+.powitanie,
+.film,
+.tresc,
+.kontakt {
+    background: rgba(8, 39, 29, 0.67);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 24px;
+
+    padding: 40px;
+    text-align: center;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+
+    animation: pojawienie 1.3s ease;
+}
+
+h2 {
+    color: #e8c77a;
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+h3 {
+    color: #e8c77a;
+    margin-bottom: 12px;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 16px;
+    color: #e9e9df;
+}
+
+/* STRONA GLOWNA */
+
+.powitanie img {
+    display: block;
+    width: 75%;
+    height: 420px;
+    object-fit: cover;
+
+    margin: 30px auto;
+    border-radius: 20px;
+
+    border: 1px solid rgba(232, 199, 122, 0.3);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+
+    transition: transform 1s ease;
+}
+
+.powitanie img:hover {
+    transform: scale(1.025);
+}
+
+#odliczanie {
+    color: #f3d58b;
+    font-size: 23px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* FILM */
+
+.film {
+    margin-top: 30px;
+}
+
+.film a {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 30px;
+
+    color: white;
+    text-decoration: none;
+
+    background: linear-gradient(135deg, #8e2637, #bd4553);
+    border-radius: 30px;
+
+    transition: all 0.7s ease;
+}
+
+.film a:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(189, 69, 83, 0.35);
+}
+
+/* TRADYCJE - ROWNE KARTY */
+
+.tresc {
+    padding: 45px;
+}
+
+.tradycje-lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.tradycja {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.065);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 20px;
+
+    padding: 14px;
+
+    transition: transform 0.8s ease,
+                background 0.8s ease,
+                box-shadow 0.8s ease;
+}
+
+.tradycja:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.tradycja img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    flex-shrink: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 14px;
+    margin-bottom: 18px;
+}
+
+.tradycja h3 {
+    font-size: 21px;
+}
+
+.tradycja p {
+    flex-grow: 1;
+    font-size: 15px;
+}
+
+/* GALERIA */
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.galeria img {
+    display: block;
+    width: 100%;
+    height: 250px;
+
+    object-fit: cover;
+    border-radius: 17px;
+
+    border: 1px solid rgba(232, 199, 122, 0.2);
+    cursor: pointer;
+
+    transition: transform 0.9s ease,
+                box-shadow 0.9s ease;
+}
+
+.galeria img:hover {
+    transform: scale(1.035);
+    box-shadow: 0 10px 35px rgba(232, 199, 122, 0.2);
+}
+
+/* PODGLAD ZDJEC */
+
+.podglad {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(15px);
+
+    text-align: center;
+    padding: 50px;
+}
+
+.podglad img {
+    max-width: 85%;
+    max-height: 80vh;
+    border-radius: 15px;
+}
+
+.podglad span {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+
+    font-size: 45px;
+    cursor: pointer;
+    color: #e8c77a;
+}
+
+/* KONTAKT */
+
+.kontakt {
+    max-width: 650px;
+    margin: auto;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+label {
+    color: #e8c77a;
+    margin-top: 15px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+
+    color: white;
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+
+    outline: none;
+    font-size: 15px;
+    transition: border 0.5s ease, background 0.5s ease;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #e8c77a;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+button {
+    margin-top: 25px;
+    padding: 14px;
+
+    color: white;
+    background: linear-gradient(135deg, #8e2637, #bd4553);
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    transition: all 0.7s ease;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(189, 69, 83, 0.3);
+}
+
+/* FOOTER */
+
+footer {
+    position: relative;
+    z-index: 1;
+
+    padding: 25px;
+    margin-top: 60px;
+
+    text-align: center;
+
+    background: rgba(5, 28, 21, 0.85);
+    backdrop-filter: blur(15px);
+
+    border-top: 1px solid rgba(232, 199, 122, 0.2);
+}
+
+/* ANIMACJE */
+
+@keyframes pojawienie {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* LAMPKI */
+
+.lampki {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 35px;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+
+    padding: 0 10px;
+    pointer-events: none;
+}
+
+.lampki::before {
+    content: "";
+    position: absolute;
+
+    top: 5px;
+    left: 0;
+
+    width: 100%;
+    height: 15px;
+
+    border-top: 2px solid rgba(180, 180, 160, 0.65);
+    border-radius: 50%;
+}
+
+.lampka {
+    position: relative;
+    z-index: 1;
+
+    width: 12px;
+    height: 17px;
+
+    border-radius: 50% 50% 45% 45%;
+    background: var(--kolor);
+
+    box-shadow: 0 0 8px var(--kolor),
+                0 0 18px var(--kolor);
+
+    animation: swiecenie 3s ease-in-out infinite alternate;
+    animation-delay: var(--opoznienie);
+}
+
+.lampka::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 4px;
+
+    width: 4px;
+    height: 5px;
+
+    background: #aaa;
+    border-radius: 2px;
+}
+
+@keyframes swiecenie {
+    0% {
+        opacity: 0.55;
+        filter: brightness(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        filter: brightness(1.5);
+    }
+
+    100% {
+        opacity: 0.8;
+        filter: brightness(1.1);
+    }
+}
+
+/* SNIEG */
+
+.snieg {
+    position: fixed;
+    top: -30px;
+
+    color: white;
+    pointer-events: none;
+    user-select: none;
+
+    z-index: 999;
+    text-shadow: 0 0 8px white;
+
+    animation: opadanie linear forwards;
+}
+
+@keyframes opadanie {
+    0% {
+        transform: translateY(-30px) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    90% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(110vh) translateX(70px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* TELEFONY I TABLETY */
+
+@media (max-width: 900px) {
+    .tradycje-lista,
+    .galeria {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    nav {
+        gap: 8px;
+    }
+
+    nav a {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+    main {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .powitanie,
+    .film,
+    .tresc,
+    .kontakt {
+        padding: 20px;
+    }
+
+    .powitanie img {
+        width: 100%;
+        height: 260px;
+    }
+
+    .tradycje-lista,
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .tradycja img {
+        height: 230px;
+    }
+
+    .galeria img {
+        height: 240px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+}
+
+/* OGRANICZENIE ANIMACJI */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* SEKCJA PRZEPISOW */
+
+.przepisy {
+    margin-top: 40px;
+    padding: 40px;
+
+    background: rgba(8, 39, 29, 0.72);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(232, 199, 122, 0.2);
+    border-radius: 25px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+.przepisy > h2 {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.przepisy-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.przepis {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+
+    transition: transform 0.8s ease,
+                background 0.8s ease,
+                box-shadow 0.8s ease;
+}
+
+.przepis:hover {
+    transform: translateY(-7px);
+    background: rgba(255, 255, 255, 0.11);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.przepis > img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+
+    transition: transform 1s ease;
+}
+
+.przepis:hover > img {
+    transform: scale(1.04);
+}
+
+.przepis-info {
+    padding: 25px;
+    flex-grow: 1;
+}
+
+.przepis-info h3 {
+    font-size: 23px;
+    margin: 15px 0;
+}
+
+.przepis-info h4 {
+    color: #e8c77a;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.przepis-info p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.przepis-info ul {
+    padding-left: 22px;
+    color: #e9e9df;
+    line-height: 2;
+}
+
+.czas {
+    display: inline-block;
+    color: #f3d58b;
+    background: rgba(232, 199, 122, 0.12);
+
+    border: 1px solid rgba(232, 199, 122, 0.2);
+    border-radius: 20px;
+
+    padding: 7px 13px;
+    font-size: 13px;
+}
+
+/* PRZEPISY NA TELEFONACH */
+
+@media (max-width: 800px) {
+    .przepisy-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .przepisy {
+        padding: 20px;
+    }
+}
+
+/* STRONA ZYCZEN */
+
+.zyczenia-main {
+    max-width: 1200px;
+}
+
+.zyczenia-hero {
+    position: relative;
+    overflow: hidden;
+
+    padding: 75px 30px;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at top, rgba(184, 142, 70, 0.17), transparent 55%),
+        rgba(8, 39, 29, 0.78);
+
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(232, 199, 122, 0.3);
+    border-radius: 30px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+    animation: pojawienie 1.5s ease;
+}
+
+.zyczenia-hero .nadtytul {
+    color: #e8c77a;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.zyczenia-hero h2 {
+    font-size: clamp(42px, 8vw, 75px);
+    letter-spacing: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #fff1bd,
+        #e8c77a,
+        #fff5d5,
+        #c69b50
+    );
+
+    background-size: 200% auto;
+    color: #e8c77a;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: zloteSwiatlo 6s ease infinite;
+}
+
+.zyczenia-hero h3 {
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.zyczenia-hero > p:not(.nadtytul) {
+    max-width: 650px;
+    margin: 20px auto;
+    font-size: 17px;
+}
+
+@keyframes zloteSwiatlo {
+    0% {
+        background-position: 0% center;
+    }
+
+    50% {
+        background-position: 100% center;
+    }
+
+    100% {
+        background-position: 0% center;
+    }
+}
+
+.gwiazdka {
+    position: absolute;
+    top: 25px;
+    right: 40px;
+
+    color: #e8c77a;
+    font-size: 45px;
+
+    animation: gwiazda 4s ease-in-out infinite;
+}
+
+@keyframes gwiazda {
+    0%, 100% {
+        transform: rotate(0deg) scale(0.8);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1.2);
+        opacity: 1;
+    }
+}
+
+.zyczenia-hero button {
+    margin-top: 15px;
+}
+
+.losowe-zyczenia {
+    max-width: 650px;
+    min-height: 65px;
+
+    margin: 25px auto 0;
+    padding: 20px;
+
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(232, 199, 122, 0.25);
+    border-radius: 15px;
+
+    color: #f3d58b;
+    line-height: 1.8;
+
+    transition: all 0.7s ease;
+}
+
+/* LISTA JEZYKOW */
+
+.lista-zyczen {
+    margin-top: 55px;
+}
+
+.naglowek-zyczen {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.naglowek-zyczen h2 {
+    font-size: 30px;
+}
+
+.karty-zyczen {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.karta-zyczen {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 210px;
+    padding: 25px;
+
+    background: rgba(8, 39, 29, 0.75);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    animation: kartaPojawienie 1s ease both;
+
+    transition: transform 0.7s ease,
+                border 0.7s ease,
+                box-shadow 0.7s ease;
+}
+
+.karta-zyczen::before {
+    content: "";
+    position: absolute;
+
+    top: -50px;
+    right: -50px;
+
+    width: 120px;
+    height: 120px;
+
+    background: rgba(232, 199, 122, 0.08);
+    border-radius: 50%;
+}
+
+.karta-zyczen:hover {
+    transform: translateY(-8px);
+    border-color: rgba(232, 199, 122, 0.5);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.karta-zyczen .flaga {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.karta-zyczen h3 {
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.karta-zyczen .tekst-zyczen {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #e8e5d9;
+    flex-grow: 1;
+}
+
+.karta-zyczen button {
+    margin-top: 18px;
+    padding: 10px 15px;
+    font-size: 13px;
+
+    background: rgba(232, 199, 122, 0.12);
+    border: 1px solid rgba(232, 199, 122, 0.3);
+
+    color: #f3d58b;
+}
+
+.karta-zyczen button:hover {
+    background: rgba(232, 199, 122, 0.25);
+}
+
+@keyframes kartaPojawienie {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSYWNOSC */
+
+@media (max-width: 950px) {
+    .karty-zyczen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .karty-zyczen {
+        grid-template-columns: 1fr;
+    }
+
+    .zyczenia-hero {
+        padding: 55px 20px;
+    }
+
+    .zyczenia-hero .nadtytul {
+        letter-spacing: 2px;
+    }
+
+    .gwiazdka {
+        right: 15px;
+        top: 10px;
+    }
+}

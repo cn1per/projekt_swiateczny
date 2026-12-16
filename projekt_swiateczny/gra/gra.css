@@ -1,0 +1,259 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+
+    background:
+        linear-gradient(rgba(3, 24, 18, 0.85), rgba(3, 18, 15, 0.93)),
+        url("../zdjecia/tlo.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+header {
+    text-align: center;
+    padding: 35px 20px;
+
+    background: rgba(5, 28, 21, 0.8);
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(232, 199, 122, 0.25);
+}
+
+header h1 {
+    color: #e8c77a;
+    font-size: 35px;
+    margin-bottom: 22px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+
+    padding: 11px 20px;
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    transition: 0.5s;
+}
+
+nav a:hover {
+    background: rgba(155, 37, 54, 0.7);
+    color: #f3d58b;
+}
+
+main {
+    width: 90%;
+    max-width: 850px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.opis,
+.wynik,
+.plansza {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+}
+
+.opis {
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #e8c77a;
+    margin-bottom: 15px;
+}
+
+.opis p {
+    line-height: 1.7;
+}
+
+.wyniki {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.wynik {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.wynik span {
+    color: #e8c77a;
+    font-size: 14px;
+}
+
+.wynik strong {
+    font-size: 25px;
+}
+
+.plansza {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 22px;
+}
+
+.karta {
+    height: 125px;
+    border: none;
+    border-radius: 15px;
+
+    background: linear-gradient(135deg, #164b36, #092b20);
+    color: #e8c77a;
+
+    font-size: 38px;
+    cursor: pointer;
+
+    transition: transform 0.6s ease,
+                background 0.6s ease;
+
+    border: 1px solid rgba(232, 199, 122, 0.25);
+}
+
+.karta:hover {
+    transform: translateY(-4px);
+    background: #205a41;
+}
+
+.karta.odkryta,
+.karta.znaleziona {
+    background: linear-gradient(135deg, #f3d58b, #d6a94f);
+    color: #183527;
+}
+
+.karta.znaleziona {
+    opacity: 0.65;
+    cursor: default;
+}
+
+button {
+    padding: 14px 35px;
+    margin-top: 25px;
+
+    background: linear-gradient(135deg, #8e2637, #bd4553);
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    transition: 0.6s;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(189, 69, 83, 0.35);
+}
+
+.wygrana {
+    display: none;
+    position: fixed;
+    z-index: 100;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(12px);
+
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.wygrana-box {
+    background: rgba(12, 57, 39, 0.95);
+    border: 1px solid #e8c77a;
+    border-radius: 25px;
+
+    padding: 45px;
+    max-width: 450px;
+    width: 100%;
+
+    animation: pojawienie 0.8s ease;
+}
+
+.wygrana-box p {
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+footer {
+    background: rgba(5, 28, 21, 0.85);
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+@keyframes pojawienie {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 95%;
+    }
+
+    .plansza {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .karta {
+        height: 85px;
+        font-size: 28px;
+    }
+
+    .wynik {
+        padding: 12px 5px;
+    }
+
+    .wynik strong {
+        font-size: 20px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+}

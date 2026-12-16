@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Świąteczne Memory</title>
+    <link rel="stylesheet" href="gra.css">
+</head>
+<body>
+
+<header>
+    <h1>🎄 Świąteczne Memory</h1>
+
+    <nav>
+        <a href="../index.html">Strona główna</a>
+        <a href="../tradycje.html">Tradycje</a>
+        <a href="../galeria.html">Galeria</a>
+        <a href="../kontakt.html">Kontakt</a>
+        <a href="index.html">Gra</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="opis">
+        <h2>Znajdź wszystkie pary!</h2>
+
+        <p>
+            Odkrywaj karty i szukaj identycznych świątecznych symboli.
+            Znajdź wszystkie pary w jak najmniejszej liczbie ruchów!
+        </p>
+    </section>
+
+    <section class="wyniki">
+
+        <div class="wynik">
+            <span>Ruchy</span>
+            <strong id="ruchy">0</strong>
+        </div>
+
+        <div class="wynik">
+            <span>Znalezione pary</span>
+            <strong id="pary">0 / 8</strong>
+        </div>
+
+        <div class="wynik">
+            <span>Czas</span>
+            <strong id="czas">00:00</strong>
+        </div>
+
+    </section>
+
+    <section class="plansza" id="plansza"></section>
+
+    <button onclick="nowaGra()">Nowa gra</button>
+
+    <div id="wygrana" class="wygrana">
+        <div class="wygrana-box">
+            <h2>🎉 Gratulacje!</h2>
+            <p>Znalazłaś wszystkie świąteczne pary!</p>
+            <p id="wynikKoncowy"></p>
+            <button onclick="nowaGra()">Zagraj ponownie</button>
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 Magiczne Święta</p>
+</footer>
+
+<script src="gra.js"></script>
+
+</body>
+</html>

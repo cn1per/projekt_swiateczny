@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria świąteczna</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Galeria świąteczna</h1>
+
+    <nav>
+    <a href="index.html">Strona główna</a>
+    <a href="tradycje.html">Przepisy</a>
+    <a href="galeria.html">Galeria</a>
+    <a href="zyczenia.html">Życzenia</a>
+    <a href="gra/index.html">Gra świąteczna</a>
+</nav>
+</header>
+
+<main>
+    <section class="tresc">
+        <h2>Magiczne chwile Świąt</h2>
+
+        <div class="galeria">
+            <img src="zdjecia/choinka.jpg" alt="Choinka">
+            <img src="zdjecia/pierniki.jpg" alt="Pierniki">
+            <img src="zdjecia/prezenty.jpg" alt="Prezenty">
+            <img src="zdjecia/swieczki.jpg" alt="Świeczki">
+            <img src="zdjecia/wigilia.jpg" alt="Wigilia">
+            <img src="zdjecia/zimowy-las.jpg" alt="Zimowy las">
+            <img src="galeria/kot.webp" alt="kot">
+            <img src="galeria/pies.jpg" alt="pies">
+            <img src="galeria/xmas.jpg" alt="xmas">
+        </div>
+
+        <div id="podglad" class="podglad">
+            <span onclick="zamknijZdjecie()">&times;</span>
+            <img id="duzeZdjecie" src="" alt="Powiększone zdjęcie">
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Magiczne Święta</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
